@@ -92,6 +92,8 @@
 #define CAM_ISP_GENERIC_BLOB_TYPE_FE_CONFIG           5
 #define CAM_ISP_GENERIC_BLOB_TYPE_BW_CONFIG_V2        6
 #define CAM_ISP_GENERIC_BLOB_TYPE_INIT_FRAME_DROP     10
+#define CAM_ISP_GENERIC_BLOB_TYPE_SENSOR_DIMENSION_CONFIG 11
+#define CAM_ISP_GENERIC_BLOB_TYPE_FPS_CONFIG          12
 
 /* Per Path Usage Data */
 #define CAM_ISP_USAGE_INVALID     0
@@ -494,8 +496,10 @@ struct cam_isp_acquire_hw_info {
 #define CAM_ISP_ACQUIRE_COMMON_SIZE_VER0    0x0
 
 #define CAM_ISP_ACQUIRE_INPUT_VER0          0x2000
+#define CAM_ISP_ACQUIRE_INPUT_SIZE_VER0     sizeof(struct cam_isp_in_port_info)
 
 #define CAM_ISP_ACQUIRE_OUT_VER0            0x3000
+#define CAM_ISP_ACQUIRE_OUT_SIZE_VER0       sizeof(struct cam_isp_out_port_info)
 
 /**
  * struct cam_isp_init_frame_drop_config - init frame drop configuration
@@ -505,6 +509,25 @@ struct cam_isp_acquire_hw_info {
 
 struct cam_isp_init_frame_drop_config {
 	uint32_t                       init_frame_drop;
+} __attribute__((packed));
+
+
+struct cam_isp_sensor_dimension {
+	uint32_t width;
+	uint32_t height;
+	uint32_t measure_enabled;
+} __attribute__((packed));
+
+struct cam_isp_sensor_config {
+	struct cam_isp_sensor_dimension ppp_path;
+	struct cam_isp_sensor_dimension ipp_path;
+	struct cam_isp_sensor_dimension rdi_path[4];
+	uint32_t hbi;
+	uint32_t vbi;
+} __attribute__((packed));
+
+struct cam_fps_config {
+	uint32_t fps;
 } __attribute__((packed));
 
 #endif /* __UAPI_CAM_ISP_H__ */
