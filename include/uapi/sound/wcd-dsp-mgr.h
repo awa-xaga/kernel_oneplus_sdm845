@@ -7,6 +7,9 @@
 #define __WCD_DSP_MGR_H__
 
 #include <linux/types.h>
+#ifndef __KERNEL__
+#include <stdbool.h>
+#endif
 struct device;
 
 /*
@@ -98,7 +101,7 @@ struct wdsp_img_section {
 };
 
 struct wdsp_err_signal_arg {
-	__u8 mem_dumps_enabled;
+	bool mem_dumps_enabled;
 	__u32 remote_start_addr;
 	unsigned long dump_size;
 };
@@ -132,7 +135,7 @@ struct wdsp_mgr_ops {
 				    enum wdsp_cmpnt_type type, void *data);
 	int (*signal_handler)(struct device *wdsp_dev,
 			      enum wdsp_signal signal, void *arg);
-	int (*vote_for_dsp)(struct device *wdsp_dev, __u8 vote);
+	int (*vote_for_dsp)(struct device *wdsp_dev, bool vote);
 	int (*suspend)(struct device *wdsp_dev);
 	int (*resume)(struct device *wdsp_dev);
 };
