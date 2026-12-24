@@ -360,11 +360,8 @@ enum msm_vidc_plane_reserved_field_types {
 	MSM_VIDC_BUFFER_FD,
 	MSM_VIDC_DATA_OFFSET,
 	MSM_VIDC_COMP_RATIO,
-	/* Legacy 4.x userspace reserves [3] and [4] for decoder mark data. */
-	MSM_VIDC_DECODE_MARK_DATA_1,
-	MSM_VIDC_DECODE_MARK_DATA_2,
 	MSM_VIDC_INPUT_TAG_1,
-	MSM_VIDC_OUTPUT_TAG,
+	MSM_VIDC_INPUT_TAG_2,
 };
 
 enum msm_vidc_cb_event_types {
