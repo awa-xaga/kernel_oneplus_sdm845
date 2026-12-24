@@ -61,6 +61,32 @@ no-header-test += xen/evtchn.h
 no-header-test += xen/gntdev.h
 no-header-test += xen/privcmd.h
 
+# Qualcomm vendor media/camera UAPI headers include linux/videodev2.h, which
+# cannot be compiled standalone by the header test.
+no-header-test += media/cam_cpas.h
+no-header-test += media/cam_defs.h
+no-header-test += media/cam_fd.h
+no-header-test += media/cam_icp.h
+no-header-test += media/cam_isp.h
+no-header-test += media/cam_jpeg.h
+no-header-test += media/cam_lrme.h
+no-header-test += media/cam_req_mgr.h
+no-header-test += media/cam_sensor.h
+no-header-test += media/cam_sync.h
+no-header-test += media/msm_cam_sensor.h
+no-header-test += media/msm_camera.h
+no-header-test += media/msm_camsensor_sdk.h
+no-header-test += media/msm_cvp_private.h
+no-header-test += media/msm_fd.h
+no-header-test += media/msm_jpeg_dma.h
+no-header-test += media/msm_sde_rotator.h
+no-header-test += media/msm_vidc_private.h
+no-header-test += media/msmb_camera.h
+no-header-test += media/msmb_generic_buf_mgr.h
+no-header-test += media/msmb_isp.h
+no-header-test += media/msmb_ispif.h
+no-header-test += media/msmb_pproc.h
+
 # More headers are broken in some architectures
 
 ifeq ($(SRCARCH),arc)

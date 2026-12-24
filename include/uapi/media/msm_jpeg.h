@@ -4,6 +4,7 @@
 
 #include <linux/types.h>
 #include <linux/ioctl.h>
+#include <stdint.h>
 
 #define OUTPUT_H2V1  0
 #define OUTPUT_H2V2  1

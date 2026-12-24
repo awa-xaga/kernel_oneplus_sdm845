@@ -6,6 +6,8 @@
 #ifndef _RMNET_DATA_H_
 #define _RMNET_DATA_H_
 
+#include <stdint.h>
+
 /* Constants */
 #define RMNET_LOCAL_LOGICAL_ENDPOINT -1
 
