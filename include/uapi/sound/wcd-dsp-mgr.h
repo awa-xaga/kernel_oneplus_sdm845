@@ -7,7 +7,7 @@
 #define __WCD_DSP_MGR_H__
 
 #include <linux/types.h>
-#include <linux/device.h>
+struct device;
 
 /*
  * These enums correspond to the component types
@@ -92,15 +92,15 @@ struct wdsp_cmpnt_ops {
 };
 
 struct wdsp_img_section {
-	u32 addr;
-	size_t size;
-	u8 *data;
+	__u32 addr;
+	unsigned long size;
+	__u8 *data;
 };
 
 struct wdsp_err_signal_arg {
-	bool mem_dumps_enabled;
-	u32 remote_start_addr;
-	size_t dump_size;
+	__u8 mem_dumps_enabled;
+	__u32 remote_start_addr;
+	unsigned long dump_size;
 };
 
 /*
@@ -132,7 +132,7 @@ struct wdsp_mgr_ops {
 				    enum wdsp_cmpnt_type type, void *data);
 	int (*signal_handler)(struct device *wdsp_dev,
 			      enum wdsp_signal signal, void *arg);
-	int (*vote_for_dsp)(struct device *wdsp_dev, bool vote);
+	int (*vote_for_dsp)(struct device *wdsp_dev, __u8 vote);
 	int (*suspend)(struct device *wdsp_dev);
 	int (*resume)(struct device *wdsp_dev);
 };
